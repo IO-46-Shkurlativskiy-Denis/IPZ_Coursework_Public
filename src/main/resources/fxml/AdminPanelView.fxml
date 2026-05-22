@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox prefHeight="400.0" prefWidth="780.0" spacing="15.0" style="-fx-padding: 20;" xmlns="http://javafx.com/javafx/26"
+      xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.taskmanager.controller.AdminPanelController">
+
+    <Label text="Управління користувачами">
+        <font><Font name="System Bold" size="20.0" /></font>
+    </Label>
+
+    <TableView fx:id="usersTable" prefHeight="250.0" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn prefWidth="50.0" text="ID">
+                <cellValueFactory><PropertyValueFactory property="userId" /></cellValueFactory>
+            </TableColumn>
+            <TableColumn prefWidth="150.0" text="Логін">
+                <cellValueFactory><PropertyValueFactory property="username" /></cellValueFactory>
+            </TableColumn>
+            <TableColumn prefWidth="200.0" text="Повне ім'я">
+                <cellValueFactory><PropertyValueFactory property="realName" /></cellValueFactory>
+            </TableColumn>
+            <TableColumn fx:id="roleColumn" prefWidth="100.0" text="Роль" />
+        </columns>
+    </TableView>
+
+    <HBox alignment="BOTTOM_LEFT" spacing="10.0">
+        <VBox spacing="5.0">
+            <Label text="Логін:" />
+            <TextField fx:id="usernameField" prefWidth="120.0" />
+        </VBox>
+        <VBox spacing="5.0">
+            <Label text="Ім'я:" />
+            <TextField fx:id="realNameField" prefWidth="150.0" />
+        </VBox>
+        <VBox spacing="5.0">
+            <Label text="Пароль:" />
+            <PasswordField fx:id="passwordField" prefWidth="120.0" />
+        </VBox>
+        <VBox spacing="5.0">
+            <Label text="Роль:" />
+            <ComboBox fx:id="roleComboBox" prefWidth="100.0" />
+        </VBox>
+        <Button onAction="#onAddUserClicked" style="-fx-background-color: #28a745; -fx-text-fill: white;" text="Додати" />
+
+        <Region HBox.hgrow="ALWAYS" />
+        <Button onAction="#onDeleteUserClicked" style="-fx-background-color: #dc3545;-fx-text-fill: white;" text="Видалити обраного" />
+    </HBox>
+
+</VBox>

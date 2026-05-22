@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+
+<hibernate-configuration>
+    <session-factory>
+        <property name="connection.driver_class">org.postgresql.Driver</property>
+        <property name="connection.url">jdbc:postgresql://localhost:5432/TM_Database</property>
+        <property name="connection.username">TM_Host</property>
+        <property name="connection.password">passwordTM</property>
+
+        <property name="dialect">org.hibernate.dialect.PostgreSQLDialect</property>
+
+        <property name="show_sql">true</property>
+        <property name="format_sql">true</property>
+
+        <property name="hbm2ddl.auto">validate</property>
+
+        <mapping class="org.taskmanager.model.Role"/>
+        <mapping class="org.taskmanager.model.Status"/>
+        <mapping class="org.taskmanager.model.User"/>
+        <mapping class="org.taskmanager.model.Project"/>
+        <mapping class="org.taskmanager.model.Task"/>
+    </session-factory>
+</hibernate-configuration>

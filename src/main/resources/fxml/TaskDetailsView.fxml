@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox prefWidth="450.0" spacing="15.0" style="-fx-padding: 25;" xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.taskmanager.controller.TaskDetailsController">
+
+    <Label fx:id="titleLabel" text="Назва завдання" wrapText="true">
+        <font><Font name="System Bold" size="20.0" /></font>
+    </Label>
+
+    <Separator />
+
+    <GridPane hgap="10.0" vgap="10.0">
+        <columnConstraints>
+            <ColumnConstraints minWidth="100.0" prefWidth="120.0" />
+            <ColumnConstraints hgrow="ALWAYS" />
+        </columnConstraints>
+
+        <Label text="Статус:" GridPane.rowIndex="0" style="-fx-font-weight: bold;" />
+        <Label fx:id="statusLabel" text="..." GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+        <Label text="Пріоритет:" GridPane.rowIndex="1" style="-fx-font-weight: bold;" />
+        <Label fx:id="priorityLabel" text="..." GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+        <Label text="Виконавець:" GridPane.rowIndex="2" style="-fx-font-weight: bold;" />
+        <ComboBox fx:id="assigneeComboBox" prefWidth="250.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+        <Label text="Автор:" GridPane.rowIndex="3" style="-fx-font-weight: bold;" />
+        <Label fx:id="creatorLabel" text="..." GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+        <Label text="Дедлайн:" GridPane.rowIndex="4" style="-fx-font-weight: bold;" />
+        <Label fx:id="deadlineLabel" text="..." GridPane.columnIndex="1" GridPane.rowIndex="4" />
+    </GridPane>
+
+    <Label text="Опис:" style="-fx-font-weight: bold;" />
+    <TextArea fx:id="descriptionArea" editable="false" prefHeight="150.0" wrapText="true"
+              style="-fx-background-color: #f8f9fa; -fx-border-color: #e9ecef;" />
+
+    <HBox alignment="CENTER_RIGHT">
+        <Button fx:id="saveChangesButton" onAction="#onSaveChangesClicked" prefWidth="130.0"
+                style="-fx-background-color: #28a745; -fx-text-fill: white; -fx-cursor: hand;" text="Зберегти зміни" />
+
+        <Button onAction="#onCloseClicked" prefWidth="80.0" text="Закрити"
+                style="-fx-background-color: #6c757d; -fx-text-fill: white; -fx-cursor: hand;" />
+    </HBox>
+</VBox>
